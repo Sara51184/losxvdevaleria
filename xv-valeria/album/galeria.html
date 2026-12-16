@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Álbum privado · XV Valeria</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1D48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="adorno.css">
+<style>
+:root{color-scheme:dark;--oro:#E2C68C;--oro-c:#F2DCA8;--marfil:#F6F0E3;--gris:#C6D5EA;--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{background:#0E1D48;overflow-x:hidden}
+body{margin:0;min-height:100svh;color:var(--marfil);font:16px/1.55 var(--serif);overflow-x:hidden;
+  background:radial-gradient(70% 40% at 18% 6%,rgba(70,110,215,.30),transparent 62%),radial-gradient(60% 40% at 88% 80%,rgba(45,85,190,.26),transparent 60%),#0E1D48}
+[hidden]{display:none!important}
+.sup{margin:0;font:500 12px/1 var(--serif);letter-spacing:.32em;color:var(--gris)}
+h1{margin:12px 0 4px;font:400 clamp(42px,11vw,58px)/1.05 Parisienne,cursive;color:var(--oro-c)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;border-radius:2px;
+  font:600 12px/1 var(--serif);letter-spacing:.2em;color:#0E1D48;padding:15px 22px;
+  background:linear-gradient(135deg,#F6E7BF,#D9B979 45%,#F3E1B0 70%,#C9A462);box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.boton.sec{background:transparent;color:var(--oro-c);border:1px solid rgba(226,198,140,.6);box-shadow:none;padding:12px 18px}
+.boton:disabled{opacity:.5;cursor:wait}
+.boton:focus-visible{outline:2px solid var(--oro-c);outline-offset:3px}
+/* Ingreso */
+.entrar{max-width:520px;margin:0 auto;padding:clamp(70px,14vw,100px) 40px 80px}
+.recuadro{position:relative;text-align:center;padding:clamp(140px,32vw,165px) clamp(26px,7vw,54px);
+  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),radial-gradient(80% 60% at 50% 0%,rgba(70,110,215,.26),transparent 70%),rgba(10,22,60,.55);
+  box-shadow:0 34px 70px -30px rgba(0,0,0,.7),inset 0 0 60px rgba(4,10,34,.45)}
+form{display:grid;gap:14px;max-width:300px;margin:22px auto 0;text-align:left}
+form label{display:grid;gap:6px;font:500 11px/1 var(--serif);letter-spacing:.2em;color:var(--gris)}
+form input{font:400 16px/1.2 var(--serif);color:var(--marfil);background:rgba(4,12,40,.55);border:1px solid rgba(226,198,140,.45);padding:12px 14px;border-radius:2px;outline:none}
+form input:focus{border-color:var(--oro);box-shadow:0 0 0 3px rgba(226,198,140,.18)}
+form .boton{margin-top:6px}
+.error{min-height:1.4em;margin:0;font-size:13px;color:#F2B8B8;text-align:center}
+/* Álbum */
+.album{max-width:1180px;margin:0 auto;padding:40px clamp(14px,4vw,32px) 80px}
+.cabeza{text-align:center;padding:20px 0 26px}
+.cabeza .datos{margin:4px 0 18px;color:var(--gris);font-style:italic}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(104px,28vw,170px),1fr));gap:clamp(6px,1.2vw,10px)}
+.rejilla button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;overflow:hidden;background:#132658;border:1px solid rgba(226,198,140,.28)}
+.rejilla button:focus-visible{outline:2px solid var(--oro-c);outline-offset:2px}
+.rejilla img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.rejilla button:hover img{transform:scale(1.05)}
+.rejilla small{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font:500 11px/1.2 var(--serif);color:#fff;background:linear-gradient(transparent,rgba(4,10,30,.8));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vacio{text-align:center;color:var(--gris);font-style:italic;padding:40px 0}
+.mas{display:flex;justify-content:center;margin-top:26px}
+/* Visor */
+.visor{position:fixed;inset:0;z-index:100;background:rgba(4,10,30,.96);display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.visor .arriba,.visor .abajo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
+.visor .quien{font-style:italic;color:var(--gris);font-size:14px}
+.visor .marco{display:grid;place-items:center;min-height:0;padding:0 8px;position:relative}
+.visor img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.icono{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(226,198,140,.5);color:var(--oro-c)}
+.icono:focus-visible{outline:2px solid var(--oro-c);outline-offset:2px}
+.icono svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav{position:absolute;top:50%;translate:0 -50%;background:rgba(14,29,72,.7)}
+.nav.ant{left:12px}.nav.sig{right:12px}
+.confirmar{display:flex;gap:8px;align-items:center;font-size:13px;color:#F2B8B8}
+.estado-desc{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:120;background:#132658;border:1px solid rgba(226,198,140,.6);padding:12px 18px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<main>
+  <section class="entrar" id="vEntrar">
+    <div class="recuadro" id="cajaEntrar">
+      <p class="sup">MIS XV AÑOS</p>
+      <h1>Álbum de la fiesta</h1>
+      <p class="sup" style="letter-spacing:.24em">VALERIA · ACCESO PRIVADO</p>
+      <form id="formEntrar">
+        <label>CORREO<input id="correo" type="email" autocomplete="username" required></label>
+        <label>CONTRASEÑA<input id="clave" type="password" autocomplete="current-password" required></label>
+        <button class="boton" id="btnEntrar" type="submit">ENTRAR</button>
+        <p class="error" id="errEntrar" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="album" id="vAlbum" hidden>
+    <div class="cabeza">
+      <p class="sup">MIS XV AÑOS · VALERIA</p>
+      <h1>Álbum de la fiesta</h1>
+      <p class="datos" id="total">Cargando fotos…</p>
+      <div class="acciones">
+        <button class="boton" id="btnTodas" type="button">DESCARGAR TODAS</button>
+        <button class="boton sec" id="btnRecargar" type="button">ACTUALIZAR</button>
+        <button class="boton sec" id="btnSalir" type="button">SALIR</button>
+      </div>
+    </div>
+    <div class="rejilla" id="rejilla"></div>
+    <p class="vacio" id="vacio" hidden>Todavía no hay fotos. Cuando los invitados suban las suyas, aparecerán aquí.</p>
+    <div class="mas"><button class="boton sec" id="btnMas" type="button" hidden>VER MÁS FOTOS</button></div>
+  </section>
+</main>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <div class="arriba">
+    <span class="quien" id="quien"></span>
+    <button class="icono" id="vCerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="marco">
+    <img id="vImg" alt="Foto de la fiesta">
+    <button class="icono nav ant" id="vAnt" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="icono nav sig" id="vSig" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="abajo">
+    <span id="zonaBorrar"><button class="boton sec" id="vBorrar" type="button">ELIMINAR</button></span>
+    <button class="boton" id="vBajar" type="button">DESCARGAR</button>
+  </div>
+</div>
+<div class="estado-desc" id="estadoDesc" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="jszip.min.js"></script>
+<script src="adorno.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), C = window.ALBUM;
+  const sb = window.supabase.createClient(C.url, C.clave);
+  const B = () => sb.storage.from(C.bucket);
+  let fotos = [], pagina = 0; const POR = 120, urls = new Map();
+
+  /* ---------- Ingreso ---------- */
+  const cajaE = $('#cajaEntrar');
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { borde(cajaE); ornar(cajaE, 91, {pesos: [1, .9, .9, 1]}); });
+  $('#formEntrar').addEventListener('submit', async e => {
+    e.preventDefault(); $('#errEntrar').textContent = ''; $('#btnEntrar').disabled = true;
+    const { error } = await sb.auth.signInWithPassword({email: $('#correo').value.trim(), password: $('#clave').value});
+    $('#btnEntrar').disabled = false;
+    if (error) { $('#errEntrar').textContent = 'Correo o contraseña incorrectos.'; return; }
+    mostrarAlbum();
+  });
+  $('#btnSalir').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+  sb.auth.getSession().then(({ data }) => { if (data.session) mostrarAlbum(); });
+
+  /* ---------- Álbum ---------- */
+  const quienDe = n => { const p = n.replace(/\.jpg$/, '').split('_'); return p.length > 2 ? p.slice(2).join(' ').replace(/-/g, ' ') : ''; };
+  async function listarTodo(){
+    const todo = []; let desde = 0;
+    for (;;) {
+      const { data, error } = await B().list('fotos', {limit: 1000, offset: desde, sortBy: {column: 'name', order: 'desc'}});
+      if (error) throw error; todo.push(...data.filter(f => f.name.endsWith('.jpg'))); if (data.length < 1000) break; desde += 1000;
+    }
+    return todo.map(f => f.name);
+  }
+  async function firmar(rutas){
+    const faltan = rutas.filter(r => !urls.has(r));
+    for (let i = 0; i < faltan.length; i += 100) {
+      const { data } = await B().createSignedUrls(faltan.slice(i, i + 100), 3600);
+      (data || []).forEach(d => d.signedUrl && urls.set(d.path, d.signedUrl));
+    }
+  }
+  async function mostrarAlbum(){
+    $('#vEntrar').hidden = true; $('#vAlbum').hidden = false;
+    $('#rejilla').innerHTML = ''; pagina = 0; urls.clear();
+    try { fotos = await listarTodo(); }
+    catch (e) { $('#total').textContent = 'No se pudieron cargar las fotos. Revisa que este correo tenga acceso.'; return; }
+    $('#total').textContent = `${fotos.length} foto${fotos.length === 1 ? '' : 's'} compartida${fotos.length === 1 ? '' : 's'} por los invitados`;
+    $('#vacio').hidden = fotos.length > 0; $('#btnTodas').hidden = !fotos.length;
+    await mas();
+  }
+  async function mas(){
+    const lote = fotos.slice(pagina * POR, (pagina + 1) * POR); pagina++;
+    await firmar(lote.map(n => 'miniaturas/' + n));
+    $('#rejilla').insertAdjacentHTML('beforeend', lote.map(n => { const k = fotos.indexOf(n), q = quienDe(n);
+      return `<button type="button" data-k="${k}" aria-label="Ver foto${q ? ' de ' + q : ''}"><img loading="lazy" alt="" src="${urls.get('miniaturas/' + n) || ''}" data-n="${n}">${q ? `<small>${q}</small>` : ''}</button>`; }).join(''));
+    $('#rejilla').querySelectorAll('img:not([data-ok])').forEach(im => { im.dataset.ok = 1; im.onerror = async () => {   // sin miniatura: usar la foto completa
+      const r = 'fotos/' + im.dataset.n; await firmar([r]); if (urls.get(r)) { im.onerror = null; im.src = urls.get(r); } }; });
+    $('#btnMas').hidden = pagina * POR >= fotos.length;
+  }
+  $('#btnMas').addEventListener('click', mas);
+  $('#btnRecargar').addEventListener('click', mostrarAlbum);
+  $('#rejilla').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) abrir(+b.dataset.k); });
+
+  /* ---------- Visor ---------- */
+  let actual = 0, origen = null;
+  async function ver(k){
+    actual = (k + fotos.length) % fotos.length; const n = fotos[actual], r = 'fotos/' + n;
+    $('#vImg').src = urls.get('miniaturas/' + n) || ''; $('#quien').textContent = quienDe(n) ? 'Compartida por ' + quienDe(n) : '';
+    restaurarBorrar(); await firmar([r]); if (fotos[actual] === n) $('#vImg').src = urls.get(r);
+  }
+  function abrir(k){ origen = document.activeElement; $('#visor').hidden = false; document.body.style.overflow = 'hidden'; ver(k); $('#vCerrar').focus(); }
+  function cerrar(){ $('#visor').hidden = true; document.body.style.overflow = ''; origen && origen.focus(); }
+  $('#vCerrar').addEventListener('click', cerrar);
+  $('#vAnt').addEventListener('click', () => ver(actual - 1));
+  $('#vSig').addEventListener('click', () => ver(actual + 1));
+  addEventListener('keydown', e => { if ($('#visor').hidden) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowLeft') ver(actual - 1); if (e.key === 'ArrowRight') ver(actual + 1); });
+  let x0 = null; $('#visor').addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive: true});
+  $('#visor').addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) ver(actual + (d < 0 ? 1 : -1)); x0 = null; });
+
+  function guardar(blob, nombre){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+  $('#vBajar').addEventListener('click', async () => { const n = fotos[actual]; const { data } = await B().download('fotos/' + n); if (data) guardar(data, 'XV-Valeria-' + n); });
+
+  // Eliminar con confirmación en la misma barra
+  function restaurarBorrar(){ $('#zonaBorrar').innerHTML = '<button class="boton sec" id="vBorrar" type="button">ELIMINAR</button>'; }
+  $('#zonaBorrar').addEventListener('click', async e => {
+    if (e.target.id === 'vBorrar') { $('#zonaBorrar').innerHTML = '<span class="confirmar">¿Eliminar esta foto? <button class="boton sec" id="vSi" type="button">SÍ</button><button class="boton sec" id="vNo" type="button">NO</button></span>'; $('#vNo').focus(); }
+    else if (e.target.id === 'vNo') restaurarBorrar();
+    else if (e.target.id === 'vSi') {
+      const n = fotos[actual]; const { error } = await B().remove(['fotos/' + n, 'miniaturas/' + n]);
+      if (error) { aviso('No se pudo eliminar la foto.'); return; }
+      fotos.splice(actual, 1); $(`#rejilla img[data-n="${n}"]`)?.closest('button').remove();
+      $('#rejilla').querySelectorAll('button[data-k]').forEach(b => b.dataset.k = fotos.indexOf(b.querySelector('img').dataset.n));
+      $('#total').textContent = `${fotos.length} fotos compartidas por los invitados`;
+      if (!fotos.length) { cerrar(); $('#vacio').hidden = false; } else ver(actual);
+    }
+  });
+
+  /* ---------- Descargar todas (en partes de 100 para no saturar el celular) ---------- */
+  function aviso(t){ const el = $('#estadoDesc'); el.textContent = t; el.hidden = !t; }
+  $('#btnTodas').addEventListener('click', async () => {
+    const btn = $('#btnTodas'); btn.disabled = true; const partes = Math.ceil(fotos.length / 100);
+    try {
+      for (let p = 0; p < partes; p++) {
+        const zip = new JSZip(), lote = fotos.slice(p * 100, (p + 1) * 100);
+        for (let i = 0; i < lote.length; i++) {
+          aviso(`Preparando parte ${p + 1} de ${partes}: foto ${i + 1} de ${lote.length}…`);
+          const { data } = await B().download('fotos/' + lote[i]); if (data) zip.file(lote[i], data);
+        }
+        aviso(`Comprimiendo parte ${p + 1} de ${partes}…`);
+        guardar(await zip.generateAsync({type: 'blob', compression: 'STORE'}), `XV-Valeria-fotos${partes > 1 ? '-parte-' + (p + 1) : ''}.zip`);
+      }
+      aviso('¡Listo! Revisa tus descargas.'); setTimeout(() => aviso(''), 4000);
+    } catch (e) { aviso('Hubo un problema al descargar. Inténtalo de nuevo.'); }
+    btn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
